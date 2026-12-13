@@ -1,0 +1,20 @@
+[baseline_obstacle]  1/20 (시작 위치) → 실습실: arrived  49.2s 오차 0.38 m (위치추정 오차 0.12) 성공 1/1
+[baseline_obstacle]  2/20 실습실 → 휴게실: arrived  70.7s 오차 0.17 m (위치추정 오차 0.04) 성공 2/2
+[baseline_obstacle]  3/20 휴게실 → 301호 앞: arrived  58.6s 오차 0.31 m (위치추정 오차 0.11) 성공 3/3
+[baseline_obstacle]  4/20 301호 앞 → 실습실: arrived  34.3s 오차 0.24 m (위치추정 오차 0.10) 성공 4/4
+[baseline_obstacle]  5/20 실습실 → 출입구: arrived 111.1s 오차 0.34 m (위치추정 오차 0.10) 성공 5/5
+[baseline_obstacle]  6/20 출입구 → 실습실: arrived  60.1s 오차 0.22 m (위치추정 오차 0.13) 성공 6/6
+[baseline_obstacle]  7/20 실습실 → 휴게실: arrived  64.7s 오차 0.19 m (위치추정 오차 0.04) 성공 7/7
+[baseline_obstacle]  8/20 휴게실 → 학과사무실: arrived  46.2s 오차 0.05 m (위치추정 오차 0.09) 성공 8/8
+[baseline_obstacle]  9/20 학과사무실 → 휴게실: arrived  49.8s 오차 0.18 m (위치추정 오차 0.06) 성공 9/9
+[baseline_obstacle] 10/20 휴게실 → 학과사무실: arrived  45.7s 오차 0.06 m (위치추정 오차 0.15) 성공 10/10
+[baseline_obstacle] 11/20 학과사무실 → 출입구: arrived  46.0s 오차 0.36 m (위치추정 오차 0.16) 성공 11/11
+[baseline_obstacle] 12/20 출입구 → 302호 앞: arrived  59.2s 오차 0.17 m (위치추정 오차 0.15) 성공 12/12
+[baseline_obstacle] 13/20 302호 앞 → 출입구: arrived  55.2s 오차 0.37 m (위치추정 오차 0.05) 성공 13/13
+[baseline_obstacle] 14/20 출입구 → 302호 앞: arrived  62.4s 오차 0.19 m (위치추정 오차 0.18) 성공 14/14
+[baseline_obstacle] 15/20 302호 앞 → 실습실: arrived  14.3s 오차 0.31 m (위치추정 오차 0.19) 성공 15/15
+[baseline_obstacle] 16/20 실습실 → 302호 앞: arrived  29.3s 오차 0.10 m (위치추정 오차 0.13) 성공 16/16
+[baseline_obstacle] 17/20 302호 앞 → 301호 앞: arrived  23.4s 오차 0.29 m (위치추정 오차 0.09) 성공 17/17
+[baseline_obstacle] 18/20 301호 앞 → 출입구: arrived 103.5s 오차 0.40 m (위치추정 오차 0.18) 성공 18/18
+[baseline_obstacle] 19/20 출입구 → 학과사무실: arrived  47.7s 오차 0.10 m (위치추정 오차 0.16) 성공 19/19
+[baseline_obstacle] 20/20 학과사무실 → 출입구: arrived  49.1s 오차 0.46 m (위치추정 오차 0.09) 성공 20/20

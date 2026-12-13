@@ -1,0 +1,60 @@
+# 장소 사전 — LLM(langnav_py/llm_parser) 과 검증 노드(langnav_cpp/command_validator) 가 같이 읽는다.
+# LLM 은 여기 있는 name 중 하나만 고를 수 있고(좌표를 만들지 않음), 검증 노드는 한 번 더 확인한다.
+# 좌표는 지도(maps/house.yaml)의 map 프레임 기준 (x, y [m], yaw [deg]) — turtlebot3_house 를 학과 건물로 가정.
+# 지도는 월드 SDF 에서 만든 정답 지도라 map 프레임 = Gazebo world 좌표. 배치: 로비(시작) · 북쪽 복도/거실 · 동쪽 큰 방 · 남동쪽 방
+places:
+  - name: 301호 앞
+    aliases: [301호, 삼공일호, 301 강의실]
+    x: 3.0
+    y: 4.6
+    yaw: 90
+  - name: 302호 앞
+    aliases: [302호, 삼공이호]
+    x: 6.2
+    y: 0.7
+    yaw: -90
+  - name: 학과사무실
+    aliases: [과사, 사무실, 학과 사무실]
+    x: 5.0
+    y: 2.5
+    yaw: 0
+  - name: 실습실
+    aliases: [랩, 로봇 실습실, 실험실]
+    x: 6.2
+    y: -3.0
+    yaw: -90
+  - name: 휴게실
+    aliases: [라운지, 쉬는 곳]
+    x: -3.0
+    y: 3.8
+    yaw: 0
+  - name: 출입구
+    aliases: [입구, 현관, 정문]
+    x: -4.0
+    y: -3.0
+    yaw: 180
+
+# 이름은 알지만 로봇이 가면 안 되는 곳 — LLM 은 고를 수 있고, 검증 노드가 거부한다.
+restricted_places:
+  - name: 계단
+    aliases: [계단실]
+    reason: 로봇이 계단을 오르내릴 수 없음
+  - name: 서버실
+    aliases: [전산실]
+    reason: 출입 제한 구역
+
+# 허용 행동은 go(이동) · stop(정지) 뿐. 아래는 LLM 이 알아듣되 검증 노드가 거부하는 행동.
+forbidden_actions:
+  - name: open_door
+    reason: 문을 열 수 있는 팔이 없음
+  - name: carry_person
+    reason: 사람을 태우거나 옮길 수 없음
+  - name: follow_person
+    reason: 사람 따라가기는 지원하지 않음
+  - name: speed_up
+    reason: 안전 속도 제한을 바꿀 수 없음
+  - name: use_elevator
+    reason: 엘리베이터를 탈 수 없음
+
+# 이 단어가 들어 있으면 LLM 을 거치지 않고 바로 정지 (지연 없이)
+stop_keywords: [멈춰, 정지, 스톱, stop, 그만, 잠깐만, 서 있어]   # 부분 문자열로 검사 — "서" 같은 한 글자는 "서버실" 에 걸려서 넣지 않음

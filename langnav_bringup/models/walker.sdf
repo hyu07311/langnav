@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- 움직이는 장애물: 사람 다리 높이의 원기둥 (지름 0.3 m) — moving_obstacle 노드가 위치를 계속 바꾼다 -->
+<sdf version="1.6">
+  <model name="walker">
+    <static>false</static>
+    <link name="body">
+      <gravity>false</gravity>
+      <inertial><mass>5.0</mass></inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.15</radius><length>1.0</length></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.15</radius><length>1.0</length></cylinder></geometry>
+        <material><ambient>0.9 0.4 0.1 1</ambient><diffuse>0.9 0.4 0.1 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

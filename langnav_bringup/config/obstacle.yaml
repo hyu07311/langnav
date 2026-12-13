@@ -1,0 +1,7 @@
+# 움직이는 장애물 경로 (world 좌표): 동쪽 큰 방 입구 쪽을 남북으로 왕복 — 301호 · 302호 · 학과사무실 · 실습실로 가는 길을 가로지름
+moving_obstacle:
+  ros__parameters:
+    entity: walker
+    start: [3.3, 0.5]
+    end: [3.3, 3.5]
+    speed: 0.3
