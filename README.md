@@ -1,5 +1,7 @@
 # langnav — 한국어 명령을 안전하게 목적지로 바꾸는 실내 이동 로봇 (ROS 2 · Gazebo)
 
+[![ci](https://github.com/hyu07311/langnav/actions/workflows/ci.yml/badge.svg)](https://github.com/hyu07311/langnav/actions/workflows/ci.yml)
+
 "301호 앞으로 가줘" 처럼 말하면 언어모델이 **장소 사전에 있는 이름만** 골라 `{"place", "action"}` 으로 바꾸고,
 **C++ 검증 노드**가 형식 · 장소 · 금지 행동을 한 번 더 검사한 뒤 통과한 명령만 Nav2 목표로 보낸다.
 "멈춰" 는 언어모델을 거치지 않고 키워드로 바로 정지한다.
@@ -49,6 +51,16 @@ ros2 run langnav_py world_map --world src/langnav/langnav_bringup/worlds/house.w
   --models src/langnav/langnav_bringup/models --out src/langnav/langnav_bringup/maps/house
 # (참고) SLAM 으로 만들기: ros2 launch langnav_bringup mapping.launch.py  +  ros2 run langnav_py explore
 ```
+
+## 테스트 (CI)
+
+push 할 때마다 GitHub Actions(`.github/workflows/ci.yml`, ROS 2 Humble 컨테이너)가 돈다.
+
+- C++ 검증기 단위 테스트 (gtest): 형식 오류 · 사전 밖 장소 · 금지 행동 · 정상 명령
+- 해석 결과 재생 (`eval/replay_parse.py`): 해석 평가 때 기록한 LLM 출력 50개를 지금의 정지 키워드 검사와 C++ 검증기에 다시 넣어
+  판정이 그대로인지 확인한다. API 를 부르지 않으므로 장소 사전이나 검증 규칙을 바꿨을 때의 회귀를 공짜로 잡는다.
+
+시뮬레이션 주행 평가는 CI 에서 돌리지 않는다 (11개 조건 약 1시간 20분, `eval/run_all.sh`).
 
 ## 시뮬레이션 메모
 

@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-22.04
+    container: ros:humble-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/langnav
+
+      - name: 의존성 설치
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ros-humble-nav2-msgs ros-humble-gazebo-msgs ros-humble-tf2-ros \
+            libjsoncpp-dev libyaml-cpp-dev python3-yaml python3-pip
+          pip3 install anthropic
+
+      - name: 빌드 (C++ 검증기 · 노이즈 · 장애물 노드, Python 노드)
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --packages-select langnav_cpp langnav_py --event-handlers console_direct+
+
+      - name: C++ 단위 테스트 (gtest)
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon test --packages-select langnav_cpp --ctest-args -R test_validator
+          colcon test-result --verbose
+
+      - name: 해석 결과 재생 (기록된 LLM 출력 50개 → 지금 검증기 판정이 같은지)
+        run: |
+          source install/setup.bash
+          python3 src/langnav/eval/replay_parse.py
